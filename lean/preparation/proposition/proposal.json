@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In each component, mark exactly one occurrence of each part size present. A size appearing $j$ times gives $j$ distinct choices of mark.",
+      "id": "marked-partition",
+      "lean_fragment": "Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_7(m)$ count ordered $7$-tuples of partitions with designated summands of total size $m$.",
+      "id": "ordered-tuples-and-count",
+      "lean_fragment": "Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64bSecond.MarkedPartition (sizes.1 i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n3^3 \\mid A_7(12n+11).\n$$",
+      "id": "universal-congruence",
+      "lean_fragment": "∀ n : ℕ, 3 ^ 3 ∣ YaqubiMirzavaziri64bSecond.A 7 (12 * n + 11)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89e9ac35dcca3f338941a58bf6791abdb32d6d34",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 6.4(b), second congruence, asserts that 27 divides A₇(12n+11) for every n ≥ 0, with seven ordered marked partitions of that total weight.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the conjecture in the first version of arXiv:2611.05623 in 2026. In v2, Remark 6.6 credits Hao Xiao. His Theorem 1(3) proves the congruence using Radu’s criterion.",
+      "motivation": "Theorem 3.3 gives divisibility by 3 for the full progression A₇(3n+2). The subclass 12n+11 is conjectured to give divisibility by 27.",
+      "statement": "Let $A_7(m)$ count ordered $7$-tuples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^3 \\mid A_7(12n+11).\n$$",
+      "title": "Yaqubi–Mirzavaziri Conjecture 6.4(b) for the designated-summand counts A₇(12n+11)"
+    },
+    "zh": {
+      "contribution": "猜想 6.4(b) 第二条断言，对每个非负整数 n，总大小为 12n+11 的有序七元标记分拆组数都被 27 整除。",
+      "credit": "Daniel Yaqubi 和 Madjid Mirzavaziri 于 2026 年在 arXiv:2611.05623 v1 提出此猜想。v2 注 6.6 将证明归功于 Hao Xiao，其定理 1(3) 通过 Radu 判据证明该同余。",
+      "motivation": "定理 3.3 给出整个 A₇(3n+2) 进程上模 3 的整除性。猜想把其中 12n+11 子进程上的整除性提高到 27。",
+      "statement": "令 $A_7(m)$ 为总大小为 $m$ 的有序七元标记分拆组数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^3 \\mid A_7(12n+11).\n$$",
+      "title": "Yaqubi–Mirzavaziri 猜想 6.4(b) 中七元标记分拆组数 A₇(12n+11) 的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084536-5614-YaqubiMirzavaziriDesignatedSummandsConjecture64bSeven",
+  "review_scope": {
+    "boundary_cases": "The universal domain includes n = 0. Components with weight zero are empty.",
+    "correspondence": {
+      "conclusion": "A_7(12n+11) is a multiple of 27 for every n ≥ 0.",
+      "correspondence": "The finite marking choices, ordered size assignments and Nat.card encode A_k. The Lean target specializes to k = 7, uses n : ℕ and expresses the same zero residue by divisibility.",
+      "definitions": "Each distinct positive part size in a component has one designated occurrence. A_k counts ordered k-tuples of the specified total weight and has generating series F^k.",
+      "hypotheses": "Take n ≥ 0 and use unrestricted marked partitions, with empty components allowed.",
+      "reviewer": "site-review-Njk4nKYl2MwZQOfjnQeETOX4sipAeOicbOh_Ghm2Mc4",
+      "scope": "This target covers the full second congruence of 6.4(b). The first congruence concerns A_4(6n+5). Xiao also established sharpness, which is beyond the claim posed in that sentence.",
+      "source_statement": "arXiv:2611.05623v2, §6, printed p. 19, Conjecture 6.4(b), second congruence. The marking rule and Definition 2.1 are on p. 2."
+    },
+    "dependencies": "Definition 2.1 of the paper and the marking rule before it. Mathlib supplies the partition and cardinality definitions. Fixed TrureTuring marked_count_coeff identifies the count with the coefficient of F^7.",
+    "domains": "Natural-number weights, positive integer part sizes, and finite tuples of labelled components.",
+    "nonvacuity": "For each weight 12n+11, use a component with one marked part of that weight and six empty components.",
+    "preparer": "site-publication-89e9ac35dcca3f338941a58bf6791abdb32d6d34",
+    "reviewer": "site-review-Njk4nKYl2MwZQOfjnQeETOX4sipAeOicbOh_Ghm2Mc4",
+    "source_sha256": "44846c7a905b16c1f70ab01cea63587ce5fc3c84c30c4e21fe6f57ff8502acba",
+    "target_digest": "56a93c90925debf510e6e163fe23a1053666f68dce7d14978c88af706f97892f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "arXiv:2611.05623v2, §6, Conjecture 6.4(b), second congruence, printed p. 19. For every n ≥ 0, 3^3 divides A_7(12n+11). See §2, Definition 2.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in arXiv:2611.05623v1 and credit Hao Xiao in v2, Remark 6.6. Xiao's Theorem 1(3) proves both congruences in 6.4(b) for all n ≥ 0. For A_7(12n+11), §3 and Table 1 apply Radu's lemma at level 12, with singleton residue {11} and bound ν = 477/4. Xiao verifies the 120 required coefficients in exact integer arithmetic. For this progression, the sharpness discussed in Xiao's §4 is witnessed by A_7(11) = 27 × 89908 with 3 ∤ 89908.",
+    "revision": "89e9ac35dcca3f338941a58bf6791abdb32d6d34",
+    "sha256": "44846c7a905b16c1f70ab01cea63587ce5fc3c84c30c4e21fe6f57ff8502acba"
+  },
+  "source_digest": "44846c7a905b16c1f70ab01cea63587ce5fc3c84c30c4e21fe6f57ff8502acba",
+  "sources": {
+    "README.md": {
+      "sha256": "44846c7a905b16c1f70ab01cea63587ce5fc3c84c30c4e21fe6f57ff8502acba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/- The marked partition and tuple definitions follow TrureTuring (Apache-2.0),\n   D5/S3/Combinatorics/Partitions/DesignatedSummands.lean at\n   83f09341cbb0bcc9a12ebf34cc5329ef751faf20. -/\n\n/-- Choose one actual occurrence of each distinct positive part size. -/\ndef YaqubiMirzavaziri64bSecond.MarkedPartition (m : ℕ) :=\n  Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)\n\n/-- Ordered marked partitions of total size `m`, allowing empty components. -/\ndef YaqubiMirzavaziri64bSecond.MarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64bSecond.MarkedPartition (sizes.1 i.1)\n\n/-- The natural number `A_k(m)` of Definition 2.1. -/\nnoncomputable def YaqubiMirzavaziri64bSecond.A (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri64bSecond.MarkedTuple k m)\n\n/-- arXiv:2611.05623v2, Conjecture 6.4(b), second congruence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ^ 3 ∣ YaqubiMirzavaziri64bSecond.A 7 (12 * n + 11)\n",
+    "state": "preparing",
+    "target_digest": "56a93c90925debf510e6e163fe23a1053666f68dce7d14978c88af706f97892f"
+  },
+  "target_id": "proposition"
+}
