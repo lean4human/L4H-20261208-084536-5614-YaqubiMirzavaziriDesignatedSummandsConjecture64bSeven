@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-084536-5614-YaqubiMirzavaziriDesignatedSummandsConjecture64bSeven",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_7(m)$ count ordered $7$-tuples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^3 \\mid A_7(12n+11).\n$$",
+          "title": "Yaqubi–Mirzavaziri Conjecture 6.4(b) for the designated-summand counts A₇(12n+11)",
+          "value": "The paper's Theorem 3.3 gives divisibility by $3$ across $A_7(3n+2)$. This congruence gives divisibility by $27$ on the subprogression $12n+11$."
+        },
+        "zh": {
+          "statement": "令 $A_7(m)$ 为总大小为 $m$ 的有序七元标记分拆组数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^3 \\mid A_7(12n+11).\n$$",
+          "title": "Yaqubi–Mirzavaziri 猜想 6.4(b) 中七元标记分拆组数 A₇(12n+11) 的整除性",
+          "value": "原文定理 3.3 给出整个 $A_7(3n+2)$ 进程的模 $3$ 整除性。本题在$12n+11$ 子进程上将整除性提高到 $27$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "arXiv:2611.05623v2, §6, Conjecture 6.4(b), second congruence, printed p. 19. For every n ≥ 0, 3^3 divides A_7(12n+11). See §2, Definition 2.1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in arXiv:2611.05623v1 and credit Hao Xiao in v2, Remark 6.6. Xiao's Theorem 1(3) proves both congruences in 6.4(b) for all n ≥ 0. For A_7(12n+11), §3 and Table 1 apply Radu's lemma at level 12, with singleton residue {11} and bound ν = 477/4. Xiao verifies the 120 required coefficients in exact integer arithmetic. For this progression, the sharpness discussed in Xiao's §4 is witnessed by A_7(11) = 27 × 89908 with 3 ∤ 89908.",
+        "revision": "89e9ac35dcca3f338941a58bf6791abdb32d6d34",
+        "sha256": "44846c7a905b16c1f70ab01cea63587ce5fc3c84c30c4e21fe6f57ff8502acba"
+      },
+      "state": "preparing",
+      "target_digest": "56a93c90925debf510e6e163fe23a1053666f68dce7d14978c88af706f97892f"
+    }
+  }
 }
