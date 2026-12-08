@@ -24,6 +24,30 @@
           "value": "原文定理 3.3 给出整个 $A_7(3n+2)$ 进程的模 $3$ 整除性。本题在$12n+11$ 子进程上将整除性提高到 $27$。"
         }
       },
+      "review": {
+        "boundary_cases": "The universal domain includes n = 0. Components with weight zero are empty.",
+        "correspondence": {
+          "conclusion": "A_7(12n+11) is a multiple of 27 for every n ≥ 0.",
+          "correspondence": "The finite marking choices, ordered size assignments and Nat.card encode A_k. The Lean target specializes to k = 7, uses n : ℕ and expresses the same zero residue by divisibility.",
+          "definitions": "Each distinct positive part size in a component has one designated occurrence. A_k counts ordered k-tuples of the specified total weight and has generating series F^k.",
+          "hypotheses": "Take n ≥ 0 and use unrestricted marked partitions, with empty components allowed.",
+          "reviewer": "site-review-Njk4nKYl2MwZQOfjnQeETOX4sipAeOicbOh_Ghm2Mc4",
+          "scope": "This target covers the full second congruence of 6.4(b). The first congruence concerns A_4(6n+5). Xiao also established sharpness, which is beyond the claim posed in that sentence.",
+          "source_statement": "arXiv:2611.05623v2, §6, printed p. 19, Conjecture 6.4(b), second congruence. The marking rule and Definition 2.1 are on p. 2."
+        },
+        "dependencies": "Definition 2.1 of the paper and the marking rule before it. Mathlib supplies the partition and cardinality definitions. Fixed TrureTuring marked_count_coeff identifies the count with the coefficient of F^7.",
+        "domains": "Natural-number weights, positive integer part sizes, and finite tuples of labelled components.",
+        "evidence": {
+          "audit_sha256": "0ca29c8aad0e225d792653901ae8bd741fcafaf2d2aa07fb3776888679fea5d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab8b61ba7856d0d6e2ac7cd66818132011316bb7b3a909717df6a28da8d3eaa5"
+        },
+        "nonvacuity": "For each weight 12n+11, use a component with one marked part of that weight and six empty components.",
+        "preparer": "site-publication-89e9ac35dcca3f338941a58bf6791abdb32d6d34",
+        "reviewer": "site-review-Njk4nKYl2MwZQOfjnQeETOX4sipAeOicbOh_Ghm2Mc4",
+        "source_sha256": "44846c7a905b16c1f70ab01cea63587ce5fc3c84c30c4e21fe6f57ff8502acba",
+        "target_digest": "56a93c90925debf510e6e163fe23a1053666f68dce7d14978c88af706f97892f"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "89e9ac35dcca3f338941a58bf6791abdb32d6d34",
         "sha256": "44846c7a905b16c1f70ab01cea63587ce5fc3c84c30c4e21fe6f57ff8502acba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56a93c90925debf510e6e163fe23a1053666f68dce7d14978c88af706f97892f"
     }
   }
